@@ -1,0 +1,29 @@
+#!/bin/bash
+# https://github.com/linuxserver/docker-vscodium-web
+
+set -eu
+
+IMAGE="${IMAGE:-ghcr.io/manics/vscodium-web-container:latest}"
+RUNTIME_DIR="$HOME/containers/vscodium"
+PORT=18000
+NAME=vscodium
+USERID=1000
+# Rootless, so 0=external user
+GROUPID=0
+
+if command -v podman; then
+  ENGINE=podman
+else
+  ENGINE=docker
+fi
+
+if "$ENGINE" container exists $NAME; then
+  "$ENGINE" start -ai $NAME
+else
+  "$ENGINE" run -it \
+    --name=$NAME \
+    -e PUID=$USERID -e PGID=$GROUPID -e UMASK=002 \
+    -p 127.0.0.1:$PORT:8000 \
+    -v "$RUNTIME_DIR:/config:z" \
+    $IMAGE
+fi

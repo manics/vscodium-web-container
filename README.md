@@ -1,9 +1,11 @@
-# GHCR Container Image Template
+# VSCodium web container
+[![Build](https://github.com/manics/vscodium-web-container/actions/workflows/build.yml/badge.svg)](https://github.com/manics/vscodium-web-container/actions/workflows/build.yml)
 
-A template repository for automatically building and pushing container (Docker) images to [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
+A customised version of the [VSCodium web image from
+LinuxServer.io](https://github.com/linuxserver/docker-vscodium-web).
 
-To use this repository click `Use this template` and modify [`Dockerfile`](Dockerfile).
-
-[GitHub actions](.github/workflows/build.yml) will build every image for AMD64 and ARM64.
-- Every push to `main` is pushed to `ghcr.io/${{ github.repository }}:main`.
-- Tags are pushed to `ghcr.io/${{ github.repository }}:TAG`.
+This image can be pulled from `ghcr.io/manics/vscodium-web-container:latest`.
+Or run
+```sh
+./vscodium-container
+```
